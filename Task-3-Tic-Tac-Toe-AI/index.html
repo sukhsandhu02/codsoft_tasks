@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe AI — Unbeatable</title>
+  <meta name="description" content="Play Tic Tac Toe against an unbeatable AI powered by the Minimax algorithm with Alpha-Beta Pruning."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-x">✕</span>
+        <span class="logo-title">TicTacMind</span>
+        <span class="logo-o">○</span>
+      </div>
+      <p class="tagline">Can you outsmart the machine?</p>
+    </header>
+
+    <!-- Mode Selection -->
+    <div class="mode-panel" id="modePanel">
+      <h2 class="mode-title">Choose Your Battle</h2>
+      <div class="mode-cards">
+        <button class="mode-card" id="modeHumanFirst" onclick="startGame('human')">
+          <div class="mode-icon">🧠</div>
+          <div class="mode-label">You Go First</div>
+          <div class="mode-sub">Play as <strong>✕</strong></div>
+        </button>
+        <button class="mode-card" id="modeAIFirst" onclick="startGame('ai')">
+          <div class="mode-icon">🤖</div>
+          <div class="mode-label">AI Goes First</div>
+          <div class="mode-sub">Play as <strong>○</strong></div>
+        </button>
+        <button class="mode-card" id="modeTwoPlayer" onclick="startGame('two')">
+          <div class="mode-icon">👥</div>
+          <div class="mode-label">2 Players</div>
+          <div class="mode-sub">Human vs Human</div>
+        </button>
+      </div>
+
+      <div class="difficulty-row">
+        <span class="diff-label">AI Difficulty:</span>
+        <div class="diff-buttons">
+          <button class="diff-btn active" id="diffEasy" onclick="setDifficulty('easy')">Easy</button>
+          <button class="diff-btn" id="diffMedium" onclick="setDifficulty('medium')">Medium</button>
+          <button class="diff-btn" id="diffHard" onclick="setDifficulty('hard')">Unbeatable</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Area -->
+    <div class="game-area hidden" id="gameArea">
+      <div class="status-bar">
+        <div class="player-indicator" id="playerIndicator">
+          <div class="indicator-dot" id="indicatorDot"></div>
+          <span id="statusText">Your turn</span>
+        </div>
+        <button class="btn-back" onclick="backToMenu()">← Menu</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-item">
+          <div class="score-icon" id="scoreIconX">✕</div>
+          <div class="score-name" id="scoreNameX">You</div>
+          <div class="score-val" id="scoreX">0</div>
+        </div>
+        <div class="score-item score-draw">
+          <div class="score-icon">⚡</div>
+          <div class="score-name">Draws</div>
+          <div class="score-val" id="scoreDraw">0</div>
+        </div>
+        <div class="score-item">
+          <div class="score-icon" id="scoreIconO">○</div>
+          <div class="score-name" id="scoreNameO">AI</div>
+          <div class="score-val" id="scoreO">0</div>
+        </div>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="board" id="board">
+          <div class="cell" id="cell-0" onclick="handleClick(0)"></div>
+          <div class="cell" id="cell-1" onclick="handleClick(1)"></div>
+          <div class="cell" id="cell-2" onclick="handleClick(2)"></div>
+          <div class="cell" id="cell-3" onclick="handleClick(3)"></div>
+          <div class="cell" id="cell-4" onclick="handleClick(4)"></div>
+          <div class="cell" id="cell-5" onclick="handleClick(5)"></div>
+          <div class="cell" id="cell-6" onclick="handleClick(6)"></div>
+          <div class="cell" id="cell-7" onclick="handleClick(7)"></div>
+          <div class="cell" id="cell-8" onclick="handleClick(8)"></div>
+          <svg class="win-line" id="winLine" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <line id="winLineSvg" x1="0" y1="0" x2="0" y2="0"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-reset" id="btnReset" onclick="resetGame()">
+          <span class="btn-icon">↺</span> New Round
+        </button>
+      </div>
+
+      <!-- AI Thinking Overlay -->
+      <div class="ai-thinking" id="aiThinking">
+        <div class="thinking-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span>AI is thinking…</span>
+      </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+      <div class="modal" id="modal">
+        <div class="modal-icon" id="modalIcon">🎉</div>
+        <div class="modal-title" id="modalTitle">You Win!</div>
+        <div class="modal-sub" id="modalSub">Impressive! The AI is rarely beaten.</div>
+        <div class="modal-btns">
+          <button class="btn-primary" onclick="resetGame()">Play Again</button>
+          <button class="btn-secondary" onclick="backToMenu()">Change Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
