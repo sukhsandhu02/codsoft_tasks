@@ -1,0 +1,16 @@
+# Face Recognition AI — Python Dependencies
+# Install all with:  pip install -r requirements.txt
+
+# Core vision library (always required)
+opencv-python>=4.8.0
+
+# Numerical computing
+numpy>=1.24.0
+
+# ─── Face Recognition (requires dlib) ─────────────────────────────────────────
+# On Windows, it's easiest to install a pre-built dlib wheel first:
+#   pip install dlib
+# If that fails, download a pre-built .whl from:
+#   https://github.com/z-mahmud22/Dlib_Windows_Python3.x
+# Then:  pip install face-recognition
+face-recognition>=1.3.0
